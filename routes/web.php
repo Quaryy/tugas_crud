@@ -59,8 +59,16 @@ Route::middleware('auth')->group(function () {
         // ✅ Dashboard Admin
         Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
-        // ✅ Tambah Akun (dari modal dashboard)
+        // ✅ Tambah Akun (dari modal dashboard lama)
         Route::post('/users', [AdminController::class, 'storeUser'])->name('users.store');
+
+        // ✅ CRUD Akun Lengkap (Create/Edit/Delete User) via UserController
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');       // daftar akun
+        Route::get('/users/create', [UserController::class, 'create'])->name('users.create'); // form tambah akun
+        Route::post('/users/create', [UserController::class, 'store'])->name('users.save');   // simpan akun baru
+        Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');  // form edit akun
+        Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');   // update akun
+        Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy'); // hapus akun
     });
 
     /*
